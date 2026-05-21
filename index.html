@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chamyl Foudili — Portfolio</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg: #f5f4f0; /* Blanc cassé papier */
+            --fg: #111111; /* Noir profond */
+            --accent: #f03e16; /* Orange vermillon */
+            --border-width: 2px;
+            --border: var(--border-width) solid var(--fg);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Comportement de défilement fluide pour les liens de navigation */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'JetBrains Mono', monospace;
+            background-color: #e6e5df; /* Fond de page texturé pour faire ressortir le portfolio */
+            color: var(--fg);
+            margin: 0; 
+            padding: 40px 20px; /* Marges sur les côtés pour aérer sur grand écran */
+        }
+
+        @media (max-width: 1200px) {
+            body {
+                padding: 0;
+            }
+        }
+
+        /* Conteneur principal */
+        .wrapper {
+            max-width: 1200px;
+            margin: 0 auto;
+            border: var(--border);
+            background-color: var(--bg);
+            position: relative;
+            box-shadow: 12px 12px 0px var(--fg); /* Ombre portée nette néo-brutaliste */
+        }
+
+        @media (max-width: 1200px) {
+            .wrapper {
+                border: none;
+                box-shadow: none;
+            }
+        }
+
+        /* --- CLASSES UTILITAIRES --- */
+        .bb { border-bottom: var(--border); }
+        .br { border-right: var(--border); }
+        .bg-black { background-color: var(--fg); color: var(--bg); }
+        .p-4 { padding: 2rem; }
+        .p-2 { padding: 1rem; }
+        
+        /* Typographie */
+        h1, h2, h3 { font-family: 'Syne', sans-serif; text-transform: uppercase; line-height: 1; }
+        h1 { font-size: clamp(4rem, 8vw, 7.5rem); letter-spacing: -2px; margin: 20px 0; font-weight: 800; }
+        h2 { font-size: clamp(2.5rem, 5vw, 4rem); letter-spacing: -1px; }
+        h3 { font-size: 1.5rem; margin-bottom: 10px; }
+        p { font-size: 0.85rem; line-height: 1.5; }
+
+        /* --- NAVIGATION --- */
+        .top-nav {
+            position: sticky;
+            top: 0;
+            background-color: var(--bg);
+            z-index: 1000;
+            border-bottom: var(--border);
+            font-family: 'Syne', sans-serif;
+            font-weight: 800;
+            font-size: 1.2rem;
+            height: 60px;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 100%;
+            padding: 0 20px;
+        }
+
+        .nav-btn {
+            background: none;
+            border: none;
+            font-family: 'Syne', sans-serif;
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--fg);
+            cursor: pointer;
+            line-height: 1;
+            display: flex;
+            align-items: center;
+        }
+
+        /* État ouvert */
+        .nav-links {
+            display: flex;
+            gap: 20px;
+        }
+
+        .nav-links a, .nav-socials a {
+            text-decoration: none;
+            color: var(--fg);
+            text-transform: uppercase;
+        }
+
+        .nav-links a:hover, .nav-socials a:hover {
+            color: var(--accent);
+        }
+
+        .nav-socials {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .search-icon {
+            font-size: 1.5rem;
+            margin-left: 10px;
+            cursor: pointer;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        @media (max-width: 900px) {
+            .nav-links, .nav-socials {
+                font-size: 0.9rem;
+                gap: 10px;
+            }
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+        }
+
+        /* --- HEADER --- */
+        .header-top {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .status-badge {
+            display: inline-block;
+            background-color: var(--accent);
+            color: #fff;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            align-self: flex-start;
+            margin-bottom: 20px;
+        }
+        .header-deco {
+            height: 60px;
+            background-image: 
+                linear-gradient(var(--fg) 1px, transparent 1px),
+                linear-gradient(90deg, var(--fg) 1px, transparent 1px);
+            background-size: 20px 20px;
+            border-bottom: var(--border);
+        }
+
+        /* --- PARCOURS --- */
+        .parcours-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+        }
+        @media (max-width: 768px) { .parcours-content { grid-template-columns: 1fr; } }
+        .parcours-list { list-style: none; margin-top: 20px; }
+        .parcours-list li { margin-bottom: 10px; font-size: 0.85rem; }
+
+        /* --- NOUVEAU : TIMELINE GRAPHIQUE BRUTALISTE --- */
+        .brutal-timeline {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        .timeline-node {
+            background-color: var(--bg);
+            border: var(--border);
+            padding: 15px 20px;
+            text-align: right;
+            box-shadow: 6px 6px 0px var(--fg);
+            position: relative;
+            z-index: 2;
+            min-width: 220px;
+            transition: transform 0.2s ease;
+        }
+
+        .timeline-node:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 8px 8px 0px var(--fg);
+        }
+
+        .node-date {
+            display: block;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.75rem;
+            color: var(--accent);
+            font-weight: 700;
+            margin-bottom: 5px;
+            letter-spacing: 1px;
+        }
+
+        .node-desc {
+            display: block;
+            font-family: 'Syne', sans-serif;
+            font-size: 1.3rem;
+            font-weight: 800;
+            text-transform: uppercase;
+        }
+
+        .timeline-link {
+            height: 40px;
+            width: 24px;
+            border-right: var(--border);
+            border-left: var(--border);
+            /* Motif hachuré style chantier / danger */
+            background: repeating-linear-gradient(
+                -45deg,
+                var(--fg),
+                var(--fg) 3px,
+                var(--bg) 3px,
+                var(--bg) 7px
+            );
+            margin-right: 40px; /* Aligne le câble avec le contenu des blocs */
+            z-index: 1;
+        }
+
+        /* --- PROJETS --- */
+        .projects-header {
+            text-align: center;
+        }
+        .main-projects-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            background-color: var(--fg);
+            gap: var(--border-width); 
+        }
+        @media (max-width: 768px) { .main-projects-grid { grid-template-columns: 1fr; } }
+        .project-card {
+            background-color: var(--bg);
+            display: flex;
+            flex-direction: column;
+        }
+        
+        /* Style pour les liens sur les titres de projets */
+        .project-card h3 a {
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+        .project-card h3 a:hover {
+            color: var(--accent);
+        }
+
+        .project-img-container {
+            width: 100%;
+            aspect-ratio: 16/9; /* Conserve le ratio d'image parfait */
+            background-color: #333;
+            position: relative;
+            border-bottom: var(--border);
+            border-top: var(--border);
+            overflow: hidden; 
+        }
+
+        /* --- STACK / TECH --- */
+        .terminal-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+        @media (max-width: 768px) { .terminal-grid { grid-template-columns: 1fr 1fr; } }
+        .terminal-col h4 {
+            color: #888;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+        }
+        .terminal-col ul { list-style: none; }
+        .terminal-col li {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 5px;
+            font-size: 0.8rem;
+        }
+        .terminal-col li::after {
+            content: '---------';
+            color: #444;
+            letter-spacing: 2px;
+        }
+
+        /* --- FORMULAIRE DE CONTACT BRUTALISTE --- */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr; 
+            background-color: var(--fg);
+            gap: var(--border-width);
+            border-top: var(--border); 
+        }
+        @media (max-width: 768px) {
+            .contact-grid { grid-template-columns: 1fr; }
+        }
+        
+        .contact-form-container {
+            background-color: var(--bg);
+            padding: 40px; 
+        }
+        
+        .brutal-form {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+        
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        .form-group label {
+            font-family: 'Syne', sans-serif;
+            font-weight: 800;
+            font-size: 1.2rem;
+            text-transform: uppercase;
+        }
+        
+        .form-group input, .form-group textarea {
+            font-family: 'JetBrains Mono', monospace;
+            background-color: transparent;
+            border: var(--border);
+            padding: 15px;
+            font-size: 1rem;
+            color: var(--fg);
+            border-radius: 0;
+            outline: none;
+            transition: background-color 0.1s ease;
+        }
+        
+        .form-group input:focus, .form-group textarea:focus {
+            background-color: #e6e5df;
+            border-color: var(--accent);
+        }
+        
+        .submit-btn {
+            font-family: 'Syne', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            background-color: var(--fg);
+            color: var(--bg);
+            border: var(--border);
+            padding: 20px;
+            cursor: pointer;
+            transition: background-color 0s, color 0s;
+            margin-top: 10px;
+        }
+        
+        .submit-btn:hover {
+            background-color: var(--accent);
+            color: var(--bg);
+            border-color: var(--accent);
+        }
+
+        .social-links-vertical {
+            display: flex;
+            flex-direction: column;
+            background-color: var(--bg);
+        }
+        
+        .social-links-vertical a {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Syne', sans-serif;
+            font-size: 2rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            text-decoration: none;
+            color: var(--fg);
+            border-bottom: var(--border); 
+            transition: background-color 0.1s ease;
+            padding: 20px; 
+        }
+        
+        .social-links-vertical a:last-child {
+            border-bottom: none; 
+        }
+        
+        .social-links-vertical a:hover {
+            background-color: var(--fg);
+            color: var(--bg);
+        }
+        
+        /* Marquee */
+        .marquee {
+            background-color: var(--bg);
+            color: var(--fg);
+            padding: 15px 0;
+            overflow: hidden;
+            white-space: nowrap;
+            border-top: var(--border);
+        }
+        .marquee h2 {
+            font-size: 3rem;
+            animation: scrollText 15s linear infinite;
+        }
+        @keyframes scrollText {
+            0% { transform: translateX(100%); }
+            100% { transform: translateX(-100%); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="wrapper">
+
+        <nav class="top-nav">
+            <div id="nav-closed" class="nav-container">
+                <button id="btn-open" class="nav-btn">≡</button>
+                <div class="center-icon">?</div>
+                <div>CHAMYL</div>
+            </div>
+
+            <div id="nav-open" class="nav-container hidden">
+                <button id="btn-close" class="nav-btn">✕</button>
+                <div class="nav-links">
+                    <a href="#parcours">Parcours</a>
+                    <a href="#projets">Projets</a>
+                    <a href="#stack">Stack</a>
+                    <a href="#contact">Contact</a>
+                </div>
+                <div class="nav-socials">
+                    <a href="https://github.com/chamylfoudili-maker" target="_blank">GitHub</a>
+                    <a href="https://www.linkedin.com/public-profile/settings/?trk=d_flagship3_profile_self_view_public_profile&lipi=urn%3Ali%3Apage%3Ad_flagship3_profile_view_base%3BDjX4Zs5NQr%2BMooRxl1BBJA%3D%3D" target="_blank">LinkedIn</a>
+                    <a href="#contact">Email</a>
+                    <div class="search-icon">⚲</div>
+                </div>
+            </div>
+        </nav>
+        
+        <header class="header-top p-4 bb">
+            <div class="status-badge">SYS.STATUS: ONLINE</div>
+            <h1>CHAMYL<br>FOUDILI.</h1>
+            <h3 style="font-family: 'JetBrains Mono'; font-weight: bold; text-transform: none;">Étudiant en BUT 1 Informatique.</h3>
+        </header>
+        <div class="header-deco"></div>
+
+        <section id="parcours" class="bb">
+            <h2 class="p-4 bb">PARCOURS</h2>
+            <div class="parcours-content">
+                <div class="p-4 br">
+                    <p>Passionné par l'informatique depuis toujours, j'aime explorer les technologies, coder et résoudre des problèmes complexes. Actuellement étudiant en première année, voici un aperçu de mon parcours académique :</p>
+                    <ul class="parcours-list">
+                        <li>- 2025 - Présent : Étudiant en BUT 1 Informatique</li>
+                        <li>- 2025 : Obtention du Baccalauréat (Spé. Mathématiques & Physique, Mention Assez Bien)</li>
+                    </ul>
+                </div>
+                <div class="p-4" style="display: flex; justify-content: flex-end; align-items: center;">
+                    <div class="brutal-timeline">
+                        <div class="timeline-node">
+                            <span class="node-date">SYS.STATUS // EN COURS</span>
+                            <span class="node-desc">BUT 1 Informatique</span>
+                        </div>
+                        <div class="timeline-link"></div>
+                        <div class="timeline-node">
+                            <span class="node-date">ACHIEVEMENT // 2025</span>
+                            <span class="node-desc">Baccalauréat</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="projets" class="bb">
+            <h2 class="projects-header p-4 bb" style="font-size: 4rem;">PROJETS</h2>
+            <div class="main-projects-grid">
+                
+                <article class="project-card">
+                    <h3 class="p-2">
+                        <a href="#" target="_blank">WALL IS YOU (PYTHON) ↗</a>
+                    </h3>
+                    <div class="project-img-container">
+                        <img src="WIY2.PNG" alt="Wall Is You" style="width: 100%; height: 100%; object-fit: cover; display: block;">
+                    </div>
+                    <div class="p-2">
+                        <p><strong>Visualization</strong><br>Développement d'un jeu de réflexion simulé. Gestion de la logique complexe et moteur d'état en Python natif.</p>
+                    </div>
+                </article>
+
+                <article class="project-card">
+                    <h3 class="p-2">
+                        <a href="https://speedaru.github.io/unesco_etyb/" target="_blank">PROJET MCN x UNESCO ↗</a>
+                    </h3>
+                    <div class="project-img-container">
+                        <img src="tajmahal_portfolio.png" alt="Projet MCN x UNESCO - Taj Mahal" style="width: 100%; height: 100%; object-fit: cover; display: block;">
+                    </div>
+                    <div class="p-2">
+                        <p><strong>UI / UX</strong><br>Création d'une plateforme interactive valorisant le Taj Mahal. Accent sur le design system et l'accessibilité.</p>
+                    </div>
+                </article>
+
+                <article class="project-card">
+                    <h3 class="p-2">ALGORITHME PYTHON</h3>
+                    <div class="project-img-container">
+                        <img src="graphes.png" alt="Projet graphes" style="width: 100%; height: 100%; object-fit: cover; display: block;">
+                    </div>
+                    <div class="p-2">
+                        <p><strong>Logique</strong><br>Programme permettant la réalisation d'automates ainsi que de la réalisation des différents théorèmes associés.</p>
+                    </div>
+                </article>
+
+                <article class="project-card">
+                    <h3 class="p-2">
+                        <a href="https://etudiant.univ-eiffel.fr/~chamyl.foudili/SAE_BDD/index.php" target="_blank">APPLICATION DAKTALI ↗</a>
+                    </h3>
+                    <div class="project-img-container">
+                        <img src="daktali.png" alt="Application Daktali" style="width: 100%; height: 100%; object-fit: cover; display: block;">
+                    </div>
+                    <div class="p-2">
+                        <p><strong>PHP / SQL</strong><br>Système de réservation avec back-office complet développé en PHP. Modélisation stricte de la base de données.</p>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+        <section id="stack" class="bb">
+            <h2 class="p-4 bb">STACK / TECH</h2>
+            <div class="bg-black p-4 terminal-grid">
+                <div class="terminal-col">
+                    <h4>Langages</h4>
+                    <ul>
+                        <li>Python</li>
+                        <li>Java</li>
+                        <li>C</li>
+                    </ul>
+                </div>
+                <div class="terminal-col">
+                    <h4>Web & BDD</h4>
+                    <ul>
+                        <li>HTML / CSS</li>
+                        <li>PHP</li>
+                        <li>SQL</li>
+                    </ul>
+                </div>
+                <div class="terminal-col">
+                    <h4>Gestion</h4>
+                    <ul>
+                        <li>Gestion de projet</li>
+                        <li>Méthodologie</li>
+                    </ul>
+                </div>
+                <div class="terminal-col">
+                    <h4>Outils</h4>
+                    <ul>
+                        <li>Git / GitHub</li>
+                        <li>Linux / Bash</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="bb">
+            <h2 class="p-4">CONTACT / LIENS</h2>
+            
+            <div class="contact-grid">
+                
+                <div class="contact-form-container">
+                    <form action="#" method="POST" class="brutal-form">
+                        <div class="form-group">
+                            <label for="name">NOM / PSEUDO</label>
+                            <input type="text" id="name" name="name" required placeholder="John Doe">
+                        </div>
+                        <div class="form-group">
+                            <label for="email">ADRESSE EMAIL</label>
+                            <input type="email" id="email" name="email" required placeholder="hello@exemple.com">
+                        </div>
+                        <div class="form-group">
+                            <label for="message">MESSAGE</label>
+                            <textarea id="message" name="message" rows="5" required placeholder="Votre message ici..."></textarea>
+                        </div>
+                        <button type="submit" class="submit-btn">ENVOYER ↗</button>
+                    </form>
+                </div>
+
+                <div class="social-links-vertical">
+                    <a href="https://github.com/chamylfoudili-maker" target="_blank">GitHub ↗</a>
+                    <a href="https://www.linkedin.com/public-profile/settings/?trk=d_flagship3_profile_self_view_public_profile&lipi=urn%3Ali%3Apage%3Ad_flagship3_profile_view_base%3BDjX4Zs5NQr%2BMooRxl1BBJA%3D%3D" target="_blank">LinkedIn ↗</a>
+                </div>
+                
+            </div>
+        </section>
+
+        <div class="marquee">
+            <h2>© 2026 CHAMYL FOUDILI • ARCHITECT OF CODE • OPEN FOR OPPORTUNITIES • </h2>
+        </div>
+
+    </div>
+
+    <script>
+        const navClosed = document.getElementById('nav-closed');
+        const navOpen = document.getElementById('nav-open');
+        const btnOpen = document.getElementById('btn-open');
+        const btnClose = document.getElementById('btn-close');
+
+        btnOpen.addEventListener('click', () => {
+            navClosed.classList.add('hidden');
+            navOpen.classList.remove('hidden');
+        });
+
+        btnClose.addEventListener('click', () => {
+            navOpen.classList.add('hidden');
+            navClosed.classList.remove('hidden');
+        });
+
+        const navLinks = document.querySelectorAll('.nav-links a');
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                navOpen.classList.add('hidden');
+                navClosed.classList.remove('hidden');
+            });
+        });
+    </script>
+
+</body>
+</html>
